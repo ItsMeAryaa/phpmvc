@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PHPUnit">
+    <option name="directories">
+      <list>
+        <option value="//localhost/C$/@GMT-2026.05.03-11.49.38/laragon/www/myapp/tests" />
+      </list>
+    </option>
+  </component>
+</project>
