@@ -26,11 +26,6 @@
   <component name="PhpStanOptionsConfiguration">
     <option name="transferred" value="true" />
   </component>
-  <component name="PhpUnit">
-    <phpunit_settings>
-      <PhpUnitSettings configuration_file_path="//localhost/C$/@GMT-2026.05.03-11.49.38/laragon/www/myapp/phpunit.xml.dist" custom_loader_path="//localhost/C$/@GMT-2026.05.03-11.49.38/laragon/www/myapp/vendor/autoload.php" use_configuration_file="true" />
-    </phpunit_settings>
-  </component>
   <component name="Psalm">
     <Psalm_settings>
       <psalm_fixer_by_interpreter asDefaultInterpreter="true" interpreter_id="51c34c96-adb1-4740-861d-a796c5a34cee" timeout="60000" />
