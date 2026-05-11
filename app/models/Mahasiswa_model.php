@@ -37,4 +37,24 @@ class Mahasiswa_model
 		$this->db->bind('slug', $slug);
 		return $this->db->single();
 	}
+
+	public function tambahDataMahasiswa($data)
+	{
+		$slug = $this->generateSlug($data['nama']);
+
+		$query = "INSERT INTO " . $this->table . " VALUES(:id, :nim, :nama, :slug, :semester, :prodi)";
+
+		$this->db->query($query);
+
+		$this->db->bind(':id', $data['id']);
+		$this->db->bind('nim', $data['nim']);
+		$this->db->bind('nama', $data['nama']);
+		$this->db->bind('semester', $data['semester']);
+		$this->db->bind('prodi', $data['prodi']);
+		$this->db->bind('slug', $slug);
+
+		$this->db->execute();
+
+		return $this->db->rowCount();
+	}
 }

@@ -36,4 +36,23 @@ class Dosen_model
 		$this->db->bind('slug', $slug);
 		return $this->db->single();
 	}
+
+	public function tambahDataDosen($data)
+	{
+		$slug = $this->generateSlug($data['nama']);
+
+		$query = "INSERT INTO " . $this->table . " VALUES (:id, :nidn, :nama, :slug, :alamat)";
+
+		$this->db->query($query);
+
+		$this->db->bind(':id', $data['id']);
+		$this->db->bind('nidn', $data['nidn']);
+		$this->db->bind('nama', $data['nama']);
+		$this->db->bind('alamat', $data['alamat']);
+		$this->db->bind('slug', $slug);
+
+		$this->db->execute();
+
+		return $this->db->rowCount();
+	}
 }

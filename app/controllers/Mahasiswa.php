@@ -39,4 +39,12 @@ class Mahasiswa extends Controller
 		$this->view('mahasiswa/data', $data);
 		$this->view('templates/footers');
 	}
+
+	public function tambah()
+	{
+		if ( $this->model('Mahasiswa_model')->tambahDataMahasiswa($_POST) > 0 ) {
+			header('location: ' . BASEURL . '/mahasiswa');
+			exit;
+		}
+	}
 }

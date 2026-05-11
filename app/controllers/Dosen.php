@@ -25,4 +25,12 @@ class Dosen extends Controller
 		$this->view('dosen/detail', $data);
 		$this->view('templates/footers');
 	}
+
+	public function tambah()
+	{
+		if ( $this->model('Dosen_model')->tambahDataDosen($_POST) > 0 ) {
+			header('location: ' . BASEURL . '/dosen');
+			exit;
+		}
+	}
 }
