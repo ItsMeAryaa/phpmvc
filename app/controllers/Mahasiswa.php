@@ -2,26 +2,41 @@
 
 class Mahasiswa extends Controller
 {
-  public function index()
-  {
-    $data['judul'] = 'Mahasiswa';
-    $data['mhs'] = $this->model('Mahasiswa_model')->getAllMahasiswa();
-    $this->view('templates/headers', $data);
-    $this->view('mahasiswa/index', $data);
-    $this->view('templates/footers');
-  }
+	public function index()
+	{
+		$data['judul'] = 'Mahasiswa';
+		$data['mhs'] = $this->model('Mahasiswa_model')->getAllMahasiswa();
+		$this->view('templates/headers', $data);
+		$this->view('mahasiswa/index', $data);
+		$this->view('templates/footers');
+	}
 
-  public function data($nim = '246', $nama = 'Hidan Hitis', $prodi = 'PGSD', $alamat = 'Tenau', $tlp = '081 234 778 534', $hobi = 'Game')
-  {
-    $data['nim'] = $nim;
-    $data['nama'] = $nama;
-    $data['prodi'] = $prodi;
-    $data['alamat'] = $alamat;
-    $data['tlp'] = $tlp;
-    $data['hobi'] = $hobi;
-    $data['judul'] = 'Data Mahasiswa';
-    $this->view('templates/headers', $data);
-    $this->view('mahasiswa/data', $data);
-    $this->view('templates/footers');
-  }
+	public function detail($slug)
+	{
+		$data['judul'] = 'Detail Mahasiswa';
+		$data['mhs'] = $this->model('Mahasiswa_model')->getMahasiswaBySlug($slug);
+
+		if (!$data['mhs']) {
+			echo "Data tidak ditemukan!";
+			exit;
+		}
+
+		$this->view('templates/headers', $data);
+		$this->view('mahasiswa/detail', $data);
+		$this->view('templates/footers');
+	}
+
+	public function data($nim = '246', $nama = 'Hidan Hitis', $prodi = 'PGSD', $alamat = 'Tenau', $tlp = '081 234 778 534', $hobi = 'Game')
+	{
+		$data['nim'] = $nim;
+		$data['nama'] = $nama;
+		$data['prodi'] = $prodi;
+		$data['alamat'] = $alamat;
+		$data['tlp'] = $tlp;
+		$data['hobi'] = $hobi;
+		$data['judul'] = 'Data Mahasiswa';
+		$this->view('templates/headers', $data);
+		$this->view('mahasiswa/data', $data);
+		$this->view('templates/footers');
+	}
 }

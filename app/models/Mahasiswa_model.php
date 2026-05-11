@@ -2,41 +2,39 @@
 
 class Mahasiswa_model
 {
-  // private $mhs = [
-  //   [
-  //     "nim" => "2302090001",
-  //     "nama" => "Danar A. Dida",
-  //     "semester" => "VI",
-  //     "prodi" => "Teknik Informatika"
-  //   ],
-  //   [
-  //     "nim" => "11222333809",
-  //     "nama" => "Suzuki Hayashi",
-  //     "semester" => "II",
-  //     "prodi" => "Sistem Informasi"
-  //   ]
-  // ];
+	private $table = 'mahasiswa';
+	private $db;
 
-  private $dbh;
-  private $stmt;
+	public function __construct()
+	{
+		$this->db = new Database();
+	}
 
-  public function __construct()
-  {
-    $dsn = 'mysql:host=localhost;dbname=phpmvc';
+	public function getAllMahasiswa()
+	{
+		$this->db->query('SELECT id, nama, slug FROM ' . $this->table);
+		return $this->db->resultSet();
+	}
 
-    try {
-      $this->dbh = new PDO($dsn, 'root', '');
-    } catch (PDOException $e) {
-      die($e->getMessage());
-    }
-  }
+	public function getMahasiswaById($id)
+	{
+		$this->db->query("SELECT * FROM " . $this->table . " WHERE id = :id");
+		$this->db->bind('id', $id);
+		return $this->db->single();
+	}
 
-  public function getAllMahasiswa()
-  {
-    // return $this->mhs;
+	public function generateSlug($nama)
+	{
+		$slug = strtolower($nama);
+		$slug = preg_replace('/[^a-z0-9\s-]/', '', $slug); // hapus karakter aneh
+		$slug = preg_replace('/[\s-]+/', '-', $slug); // ganti spasi jadi -
+		return trim($slug, '-');
+	}
 
-    $this->stmt = $this->dbh->prepare('SELECT * FROM mahasiswa');
-    $this->stmt->execute();
-    return $this->stmt->fetchAll(PDO::FETCH_ASSOC);
-  }
+	public function getMahasiswaBySlug($slug)
+	{
+		$this->db->query("SELECT * FROM " . $this->table . " WHERE slug = :slug");
+		$this->db->bind('slug', $slug);
+		return $this->db->single();
+	}
 }

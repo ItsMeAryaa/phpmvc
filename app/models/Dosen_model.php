@@ -2,24 +2,38 @@
 
 class Dosen_model
 {
-  private $dbh;
-  private $stmt;
+	private $table = 'dosen';
+	private $db;
 
-  public function __construct()
-  {
-    $dsn = 'mysql:host=localhost;dbname=phpmvc';
+	public function __construct()
+	{
+		$this->db = new Database();
+	}
+	public function getAllDosen()
+	{
+		$this->db->query('SELECT id, nama, slug FROM ' . $this->table);
+		return $this->db->resultSet();
+	}
 
-    try {
-      $this->dbh = new PDO($dsn, 'root', '');
-    } catch (PDOException $e) {
-      die($e->getMessage());
-    }
-  }
+	public function getDosenById($id)
+	{
+		$this->db->query("SELECT * FROM " . $this->table . " WHERE id = :id");
+		$this->db->bind('id', $id);
+		return $this->db->single();
+	}
 
-  public function getAllDosen()
-  {
-    $this->stmt = $this->dbh->prepare('SELECT * FROM dosen');
-    $this->stmt->execute();
-    return $this->stmt->fetchAll(PDO::FETCH_ASSOC);
-  }
+	public function generateSlug($nama)
+	{
+		$slug = strtolower($nama);
+		$slug = preg_replace('/[^a-z0-9\s-]/', '', $slug); // hapus karakter aneh
+		$slug = preg_replace('/[\s-]+/', '-', $slug); // ganti spasi jadi -
+		return trim($slug, '-');
+	}
+
+	public function getDosenBySlug($slug)
+	{
+		$this->db->query("SELECT * FROM " . $this->table . " WHERE slug = :slug");
+		$this->db->bind('slug', $slug);
+		return $this->db->single();
+	}
 }
