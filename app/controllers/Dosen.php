@@ -28,7 +28,12 @@ class Dosen extends Controller
 
 	public function tambah()
 	{
-		if ( $this->model('Dosen_model')->tambahDataDosen($_POST) > 0 ) {
+		if ($this->model('Dosen_model')->tambahDataDosen($_POST) > 0) {
+			Flasher::setFlash('berhasil', 'ditambahkan', 'success', 'Dosen');
+			header('location: ' . BASEURL . '/dosen');
+			exit;
+		} else {
+			Flasher::setFlash('gagal', 'ditambahkan', 'danger', 'Dosen');
 			header('location: ' . BASEURL . '/dosen');
 			exit;
 		}

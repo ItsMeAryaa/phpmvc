@@ -25,10 +25,33 @@ class Mahasiswa_model
 
 	public function generateSlug($nama)
 	{
+		// slug dasar
 		$slug = strtolower($nama);
-		$slug = preg_replace('/[^a-z0-9\s-]/', '', $slug); // hapus karakter aneh
-		$slug = preg_replace('/[\s-]+/', '-', $slug); // ganti spasi jadi -
-		return trim($slug, '-');
+		$slug = preg_replace('/[^a-z0-9\s-]/', '', $slug);
+		$slug = preg_replace('/[\s-]+/', '-', $slug);
+		$slug = trim($slug, '-');
+
+		// simpan slug asli
+		$originalSlug = $slug;
+
+		$i = 1;
+
+		// cek apakah slug sudah ada
+		while ($this->slugExists($slug)) {
+			$i++;
+			$slug = $originalSlug . '-' . $i;
+		}
+
+		return $slug;
+	}
+
+	private function slugExists($slug)
+	{
+		$this->db->query("SELECT slug FROM " . $this->table . " WHERE slug = :slug");
+
+		$this->db->bind('slug', $slug);
+
+		return $this->db->single() ? true : false;
 	}
 
 	public function getMahasiswaBySlug($slug)
@@ -51,6 +74,19 @@ class Mahasiswa_model
 		$this->db->bind('nama', $data['nama']);
 		$this->db->bind('semester', $data['semester']);
 		$this->db->bind('prodi', $data['prodi']);
+		$this->db->bind('slug', $slug);
+
+		$this->db->execute();
+
+		return $this->db->rowCount();
+	}
+
+	public function hapusDataMahasiswa($slug)
+	{
+		$query = "DELETE FROM " . $this->table . " WHERE slug = :slug";
+
+		$this->db->query($query);
+
 		$this->db->bind('slug', $slug);
 
 		$this->db->execute();

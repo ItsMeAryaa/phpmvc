@@ -42,8 +42,26 @@ class Mahasiswa extends Controller
 
 	public function tambah()
 	{
-		if ( $this->model('Mahasiswa_model')->tambahDataMahasiswa($_POST) > 0 ) {
+		if ($this->model('Mahasiswa_model')->tambahDataMahasiswa($_POST) > 0) {
+			Flasher::setFlash('berhasil', 'ditambahkan', 'success', 'Mahasiswa');
 			header('location: ' . BASEURL . '/mahasiswa');
+			exit;
+		} else {
+			Flasher::setFlash('gagal', 'ditambahkan', 'danger', 'Mahasiswa');
+			header('location: ' . BASEURL . '/mahasiswa');
+			exit;
+		}
+	}
+
+	public function hapus($slug)
+	{
+		if ($this->model('Mahasiswa_model')->hapusDataMahasiswa($slug) > 0) {
+			Flasher::setFlash('berhasil', 'dihapus', 'success', 'Mahasiswa');
+			header('Location: ' . BASEURL . '/mahasiswa');
+			exit;
+		} else {
+			Flasher::setFlash('gagal', 'dihapus', 'danger', 'Mahasiswa');
+			header('Location: ' . BASEURL . '/mahasiswa');
 			exit;
 		}
 	}

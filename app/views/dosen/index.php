@@ -1,4 +1,9 @@
 <div class="container">
+
+    <div class="row">
+        <?php Flasher::flash(); ?>
+    </div>
+
     <h1 class="display-4 mb-3">
         DAFTAR DOSEN
     </h1>
@@ -49,10 +54,10 @@
                         <div class="mb-3">
                             <label class="form-label">3. Alamat</label>
                             <textarea class="form-control"
-                                      rows="4"
-                                      id="floatingTextarea2"
-                                      name="alamat"
-                                      placeholder="Alak"></textarea>
+                                rows="4"
+                                id="floatingTextarea2"
+                                name="alamat"
+                                placeholder="Alak"></textarea>
                         </div>
 
                         <div class="modal-footer">

@@ -1,11 +1,15 @@
 <div class="container">
+
+    <div class="row">
+        <?php Flasher::flash(); ?>
+    </div>
+
     <h1 class="display-4 mb-4">
         MAHASISWA
     </h1>
 
-    <a href="<?= BASEURL; ?>/mahasiswa/data"
-       class="text-decoration-none btn btn-outline-info start-50 5rem me-3"
-       style="hover{color: white;}">
+    <a href="<?= BASEURL; ?>/mahasiswa/data" class="text-decoration-none btn btn-outline-info start-50 5rem me-3"
+        style="hover{color: white;}">
         Data Mahasiswa
     </a>
 
@@ -14,21 +18,27 @@
         <i class="bi bi-plus me-1" style="font-size: 15px;"></i> Tambah Data Mahasiswa
     </button>
 
-    <table class="table mt-4">
+    <table class="table mt-4 w-50">
         <tr class="table-info">
             <th>Nama</th>
-            <th class="text-center">Aksi</th>
+            <th class="w-50 text-center">Aksi</th>
         </tr>
 
-        <?php foreach ($data['mhs'] as $mhs) : ?>
+        <?php foreach ($data['mhs'] as $mhs): ?>
             <tr>
                 <td>
                     <?= $mhs['nama']; ?>
                 </td>
-                <td class="text-center">
+                <td class="text-center justify-content-between">
                     <a href="<?= BASEURL . '/mahasiswa/detail/' . $mhs['slug']; ?>"
-                        class="btn btn-outline-info px-3 py-2 w-50">
+                        class="btn btn-outline-info px-3 py-2 mx-2">
                         Detail
+                    </a>
+
+                    <a href="<?= BASEURL . '/mahasiswa/hapus/' . $mhs['slug']; ?>"
+                        class="btn btn-outline-danger px-3 py-2 mx-2"
+                        onclick="return confirm('Yakin ingin menghapus data?');">
+                        Delete
                     </a>
                 </td>
             </tr>
@@ -44,18 +54,22 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="<?= BASEURL; ?>/mahasiswa/tambah" method="post" enctype="multipart/form-data" id="uploadForm">
+                    <form action="<?= BASEURL; ?>/mahasiswa/tambah" method="post" enctype="multipart/form-data"
+                        id="uploadForm">
                         <div class="mb-3">
                             <label class="form-label">1. NIM</label>
-                            <input class="form-control" type="number" placeholder="2302090000" aria-label="default input example" name="nim">
+                            <input class="form-control" type="number" placeholder="2302090000"
+                                aria-label="default input example" name="nim">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">2. Nama</label>
-                            <input class="form-control" type="text" placeholder="Budi" aria-label="default input example" name="nama">
+                            <input class="form-control" type="text" placeholder="Budi"
+                                aria-label="default input example" name="nama">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">3. Semester</label>
-                            <input class="form-control" type="text" placeholder="I (Satu)" aria-label="default input example" name="semester">
+                            <input class="form-control" type="text" placeholder="I (Satu)"
+                                aria-label="default input example" name="semester">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">4. Prodi</label>
