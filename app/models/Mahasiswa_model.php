@@ -93,4 +93,31 @@ class Mahasiswa_model
 
 		return $this->db->rowCount();
 	}
+
+	public function ubahDataMahasiswa($data)
+	{
+		$slug = $this->generateSlug($data['nama']);
+
+		$query = "UPDATE mahasiswa
+              SET
+                nim = :nim,
+                nama = :nama,
+                slug = :slug,
+                semester = :semester,
+                prodi = :prodi
+              WHERE id = :id";
+
+		$this->db->query($query);
+
+		$this->db->bind('id', $data['id']);
+		$this->db->bind('nim', $data['nim']);
+		$this->db->bind('nama', $data['nama']);
+		$this->db->bind('slug', $slug);
+		$this->db->bind('semester', $data['semester']);
+		$this->db->bind('prodi', $data['prodi']);
+
+		$this->db->execute();
+
+		return $this->db->rowCount();
+	}
 }

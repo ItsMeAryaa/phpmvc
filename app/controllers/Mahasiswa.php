@@ -65,4 +65,23 @@ class Mahasiswa extends Controller
 			exit;
 		}
 	}
+
+	public function update()
+	{
+		if ($this->model('Mahasiswa_model')->ubahDataMahasiswa($_POST) > 0) {
+			Flasher::setFlash('berhasil', 'diubah', 'success', 'Mahasiswa');
+		} else {
+			Flasher::setFlash('gagal', 'diubah', 'danger', 'Mahasiswa');
+		}
+		header('Location: ' . BASEURL . '/mahasiswa');
+		exit;
+	}
+
+	public function getubah()
+	{
+		echo json_encode(
+			$this->model('Mahasiswa_model')
+				->getMahasiswaById($_POST['id'])
+		);
+	}
 }

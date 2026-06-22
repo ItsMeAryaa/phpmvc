@@ -3,3 +3,9 @@
   color: white !important;
   border-color: #0dcaf0;
 }
+
+.btn-outline-warning:hover {
+  background-color: #ffc107;
+  color: white !important;
+  border-color: #ffc107;
+}

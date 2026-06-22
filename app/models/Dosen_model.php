@@ -55,4 +55,42 @@ class Dosen_model
 
 		return $this->db->rowCount();
 	}
+
+	public function hapusDataDosen($slug)
+	{
+		$query = "DELETE FROM " . $this->table . " WHERE slug = :slug";
+
+		$this->db->query($query);
+
+		$this->db->bind('slug', $slug);
+
+		$this->db->execute();
+
+		return $this->db->rowCount();
+	}
+
+	public function ubahDataDosen($data)
+	{
+		$slug = $this->generateSlug($data['nama']);
+
+		$query = "UPDATE " . $this->table . "
+              SET
+                nidn = :nidn,
+                nama = :nama,
+                alamat = :alamat,
+                slug = :slug
+              WHERE id = :id";
+
+		$this->db->query($query);
+
+		$this->db->bind('id', $data['id']);
+		$this->db->bind('nidn', $data['nidn']);
+		$this->db->bind('nama', $data['nama']);
+		$this->db->bind('alamat', $data['alamat']);
+		$this->db->bind('slug', $slug);
+
+		$this->db->execute();
+
+		return $this->db->rowCount();
+	}
 }

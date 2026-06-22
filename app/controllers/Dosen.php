@@ -38,4 +38,38 @@ class Dosen extends Controller
 			exit;
 		}
 	}
+
+	public function hapus($slug)
+	{
+		if ($this->model('Dosen_model')->hapusDataDosen($slug) > 0) {
+			Flasher::setFlash('berhasil', 'dihapus', 'success', 'Dosen');
+			header('Location: ' . BASEURL . '/dosen');
+			exit;
+		} else {
+			Flasher::setFlash('gagal', 'dihapus', 'danger', 'Dosen');
+			header('Location: ' . BASEURL . '/dosen');
+			exit;
+		}
+	}
+
+	public function update()
+	{
+		if ($this->model('Dosen_model')->ubahDataDosen($_POST) > 0) {
+			Flasher::setFlash(
+				'berhasil',
+				'diubah',
+				'success',
+				'Dosen'
+			);
+		} else {
+			Flasher::setFlash(
+				'gagal',
+				'diubah',
+				'danger',
+				'Dosen'
+			);
+		}
+		header('Location: ' . BASEURL . '/dosen');
+		exit;
+	}
 }
