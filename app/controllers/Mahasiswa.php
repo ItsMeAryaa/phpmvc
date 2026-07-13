@@ -84,4 +84,13 @@ class Mahasiswa extends Controller
 				->getMahasiswaById($_POST['id'])
 		);
 	}
+
+	public function cari()
+	{
+		$data['judul'] = 'Mahasiswa';
+		$data['mhs'] = $this->model('Mahasiswa_model')->cariDataMahasiswa();
+		$this->view('templates/headers', $data);
+		$this->view('mahasiswa/index', $data);
+		$this->view('templates/footers');
+	}
 }

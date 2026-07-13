@@ -1,21 +1,50 @@
-<div class="container">
+<div class="container mt-5">
 
     <div class="row">
-        <?php Flasher::flash(); ?>
+        <div class="col-lg-6">
+            <?php Flasher::flash(); ?>
+        </div>
     </div>
 
-    <h1 class="display-4 mb-4">
+    <!-- Button trigger modal -->
+    <div class="row mb-3">
+        <div class="col-lg-6">
+            <button
+                type="button"
+                class="btn btn-outline-info tombolTambahData"
+                data-bs-toggle="modal"
+                data-bs-target="#exampleModal">
+                <i class="bi bi-plus me-1" style="font-size: 15px;"></i> Tambah Data Mahasiswa
+            </button>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-lg-4">
+            <form action="<?= BASEURL; ?>/mahasiswa/cari" method="post">
+                <div class="input-group mb-3">
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Cari Mahasiswa..."
+                        name="keyword"
+                        id="keyword"
+                        autocomplete="off">
+                    <button
+                        class="btn btn-outline-info"
+                        type="submit"
+                        id="btnCari">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <h1 class="display-4">
         MAHASISWA
     </h1>
-
-    <!-- Button trigger modal -->
-    <button
-        type="button"
-        class="btn btn-outline-info tombolTambahData"
-        data-bs-toggle="modal"
-        data-bs-target="#exampleModal">
-        <i class="bi bi-plus me-1" style="font-size: 15px;"></i> Tambah Data Mahasiswa
-    </button>
 
     <table class="table mt-4 w-50">
         <tr class="table-info">
@@ -51,132 +80,6 @@
                     </a>
                 </td>
             </tr>
-
-            <!-- Modal Ubah -->
-            <!-- <div class="modal fade"
-                id="modalUbah<?= $mhs['id']; ?>"
-                tabindex="-1">
-
-                <div class="modal-dialog">
-                    <div class="modal-content text-dark">
-
-                        <div class="modal-header">
-                            <h1 class="modal-title fs-5">
-                                Ubah Data Mahasiswa
-                            </h1>
-
-                            <button
-                                type="button"
-                                class="btn-close"
-                                data-bs-dismiss="modal">
-                            </button>
-                        </div>
-
-                        <div class="modal-body">
-
-                            <?php
-                            $detail = $this->model('Mahasiswa_model')
-                                ->getMahasiswaById($mhs['id']);
-                            ?>
-
-                            <form action="<?= BASEURL; ?>/mahasiswa/update"
-                                method="post">
-
-                                <input
-                                    type="hidden"
-                                    name="id"
-                                    value="<?= $detail['id']; ?>">
-
-                                <div class="mb-3">
-                                    <label class="form-label">
-                                        NIM
-                                    </label>
-
-                                    <input
-                                        type="number"
-                                        class="form-control"
-                                        name="nim"
-                                        value="<?= $detail['nim']; ?>">
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label">
-                                        Nama
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        name="nama"
-                                        value="<?= $detail['nama']; ?>">
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label">
-                                        Semester
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        name="semester"
-                                        value="<?= $detail['semester']; ?>">
-                                </div>
-
-                                <div class="mb-3">
-                                    <label class="form-label">
-                                        Prodi
-                                    </label>
-
-                                    <select
-                                        class="form-select"
-                                        name="prodi">
-
-                                        <option value="Teknik Informatika"
-                                            <?= $detail['prodi'] == 'Teknik Informatika' ? 'selected' : ''; ?>>
-                                            Teknik Informatika
-                                        </option>
-
-                                        <option value="Perencanaan Wilayah dan Kota"
-                                            <?= $detail['prodi'] == 'Perencanaan Wilayah dan Kota' ? 'selected' : ''; ?>>
-                                            Perencanaan Wilayah dan Kota
-                                        </option>
-
-                                        <option value="Kebidanan"
-                                            <?= $detail['prodi'] == 'Kebidanan' ? 'selected' : ''; ?>>
-                                            Kebidanan
-                                        </option>
-
-                                        <option value="Agroteknologi"
-                                            <?= $detail['prodi'] == 'Agroteknologi' ? 'selected' : ''; ?>>
-                                            Agroteknologi
-                                        </option>
-
-                                    </select>
-                                </div>
-
-                                <div class="modal-footer">
-                                    <button
-                                        type="submit"
-                                        class="btn btn-outline-success">
-                                        Ubah
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        class="btn btn-outline-danger"
-                                        data-bs-dismiss="modal">
-                                        Batal
-                                    </button>
-                                </div>
-
-                            </form>
-
-                        </div>
-
-                    </div>
-                </div>
-            </div> -->
 
         <?php endforeach; ?>
     </table>
